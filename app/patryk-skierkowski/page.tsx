@@ -68,6 +68,19 @@ const profileJsonLd = {
   },
 };
 
+function ExternalLinkIcon() {
+  return (
+    <svg
+      className={styles.externalLinkIcon}
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 12 12 4M6 4h6v6" />
+    </svg>
+  );
+}
+
 export default function PatrykSkierkowskiPage() {
   return (
     <main className={styles.page} id="start">
@@ -88,7 +101,7 @@ export default function PatrykSkierkowskiPage() {
           <a href="#kontakt">Kontakt</a>
         </nav>
         <a className={styles.availability} href="mailto:skierkowski.patryk1@gmail.com">
-          Napisz do mnie <span aria-hidden="true">↗</span>
+          Napisz do mnie <ExternalLinkIcon />
         </a>
       </header>
 
@@ -225,7 +238,7 @@ export default function PatrykSkierkowskiPage() {
               fill
               sizes="(max-width: 600px) 92vw, (max-width: 900px) 80vw, 48vw"
             />
-            <span>Publiczny produkt / live ↗</span>
+            <span>Publiczny produkt / live <ExternalLinkIcon /></span>
           </a>
           <ul className={styles.secondaryStack} aria-label="Technologie projektu Wheel of Fortune">
             <li>Node.js</li>
@@ -240,7 +253,7 @@ export default function PatrykSkierkowskiPage() {
             target="_blank"
             rel="noreferrer"
           >
-            Zobacz kod na GitHubie <span aria-hidden="true">↗</span>
+            Zobacz kod na GitHubie <ExternalLinkIcon />
           </a>
         </article>
       </section>
@@ -305,10 +318,10 @@ export default function PatrykSkierkowskiPage() {
         <div className={styles.footerBottom}>
           <span>Patryk Skierkowski © 2026</span>
           <div>
-            <a href="https://www.linkedin.com/in/patryk-skierkowski-8b92a722b/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/skierovski" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.instagram.com/skierkowski__/" target="_blank" rel="noreferrer">Instagram ↗</a>
-            <a href="mailto:skierkowski.patryk1@gmail.com">E-mail ↗</a>
+            <a href="https://www.linkedin.com/in/patryk-skierkowski-8b92a722b/" target="_blank" rel="noreferrer">LinkedIn <ExternalLinkIcon /></a>
+            <a href="https://github.com/skierovski" target="_blank" rel="noreferrer">GitHub <ExternalLinkIcon /></a>
+            <a href="https://www.instagram.com/skierkowski__/" target="_blank" rel="noreferrer">Instagram <ExternalLinkIcon /></a>
+            <a href="mailto:skierkowski.patryk1@gmail.com">E-mail <ExternalLinkIcon /></a>
           </div>
         </div>
       </footer>

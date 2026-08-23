@@ -71,7 +71,21 @@
 }
 .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .availability { justify-self: end; }
-.availability span { margin-left: 0.5rem; }
+.availability svg { margin-left: 0.5rem; }
+
+.externalLinkIcon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.95em;
+  height: 0.95em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vertical-align: -0.08em;
+}
 
 .hero {
   position: relative;
@@ -410,6 +424,9 @@
   right: 1rem;
   bottom: 1rem;
   z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   padding: 0.55rem 0.7rem;
   background: var(--acid);
   color: var(--ink);
@@ -489,7 +506,7 @@
 .footerTop a { display: inline-block; margin-top: 3rem; color: inherit; font-size: clamp(4rem, 11vw, 11rem); font-weight: 500; letter-spacing: -0.085em; line-height: 0.85; text-decoration: none; }
 .footerBottom { display: flex; justify-content: space-between; gap: 2rem; margin-top: 9rem; padding-top: 1.4rem; border-top: 1px solid rgba(16, 21, 15, 0.4); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .footerBottom div { display: flex; gap: 2rem; }
-.footerBottom a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.footerBottom a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: inherit; text-decoration: none; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -520,7 +537,7 @@
   .header { padding: 0 1.15rem; }
   .availability { font-size: 0; }
   .availability { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; }
-  .availability span { display: inline; font-size: 1.15rem; }
+  .availability svg { width: 1.15rem; height: 1.15rem; margin-left: 0; }
   .hero { padding: 4.5rem 1.15rem 1.15rem; }
   .heroMeta { right: 1.15rem; top: 1.3rem; }
   .heroMeta span:first-child { display: none; }
