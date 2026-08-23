@@ -124,7 +124,7 @@ export default function PatrykSkierkowskiPage() {
             <a className={styles.primaryButton} href="#projekty">
               Zobacz wybrane projekty <span aria-hidden="true">↓</span>
             </a>
-            <a className={styles.textLink} href="/patryk/Profile.pdf" download>
+            <a className={styles.textLink} href="/patryk/Patryk_Skierkowski_CV.pdf" download>
               Pobierz CV <span aria-hidden="true">↘</span>
             </a>
           </div>
