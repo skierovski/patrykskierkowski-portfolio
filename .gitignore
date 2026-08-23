@@ -1,0 +1,30 @@
+.next/
+node_modules/
+out/
+*.log
+.DS_Store
+work/
+
+# Local design/QA artifacts
+.playwright-cli/
+.skill-build/
+output/
+outputs/
+tmp/
+tsconfig.tsbuildinfo
+
+# Website Factory demos are intentionally kept out of the public CV repository.
+app/k2-luxury-rent/
+app/luxury-car-care/
+app/premium-care/
+app/sportivo/
+components/engine/
+components/sections/
+content/
+public/brand/
+public/k2/
+public/luxury-care/
+public/media/
+public/premium-care/
+public/sportivo/
+public/videos/

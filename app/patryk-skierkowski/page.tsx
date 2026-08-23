@@ -1,0 +1,287 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { ProjectVideo } from "@/components/patryk/project-video";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Patryk Skierkowski — Software Engineer",
+  description:
+    "Software Engineer z Krakowa. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
+};
+
+const experience = [
+  {
+    period: "08.2024 — obecnie",
+    company: "Allvue Systems",
+    role: "Software Engineer II",
+    description:
+      "Rozwój i utrzymanie aplikacji finansowych w .NET, jQuery i MySQL. Projektowanie nowych funkcji, optymalizacja wydajności oraz dbanie o bezpieczeństwo i skalowalność rozwiązań.",
+  },
+  {
+    period: "06.2023 — 08.2024",
+    company: "LTIMindtree",
+    role: "Cloud & Infrastructure Engineer",
+    description:
+      "Wsparcie klientów w rozwoju rozwiązań wykorzystujących .NET oraz Microsoft Azure.",
+  },
+  {
+    period: "06.2023 — 08.2024",
+    company: "Microsoft",
+    role: "Cloud & Infrastructure Engineer",
+    description:
+      "Praca nad rozwiązaniami klienckimi opartymi o .NET i usługi Azure Cloud.",
+  },
+];
+
+const skills = [
+  ".NET / ASP.NET Core",
+  "Azure Cloud",
+  "MySQL / SQL",
+  "React",
+  "jQuery",
+  "Financial applications",
+  "Cloud infrastructure",
+  "Visual Studio",
+];
+
+export default function PatrykSkierkowskiPage() {
+  return (
+    <main className={styles.page} id="start">
+      <header className={styles.header}>
+        <a className={styles.wordmark} href="#start" aria-label="Patryk Skierkowski — początek strony">
+          PS<span>.</span>
+        </a>
+        <nav className={styles.nav} aria-label="Główna nawigacja">
+          <a href="#profil">Profil</a>
+          <a href="#projekty">Projekty</a>
+          <a href="#doswiadczenie">Doświadczenie</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+        <a className={styles.availability} href="mailto:skierkowski.patryk1@gmail.com">
+          Napisz do mnie <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroMeta}>
+          <span>Kraków, Polska</span>
+          <span>Software Engineer</span>
+        </div>
+
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>Portfolio / CV — 2026</p>
+          <h1 id="hero-title">
+            Patryk
+            <span>Skierkowski.</span>
+          </h1>
+          <p className={styles.lead}>
+            Projektuję i rozwijam bezpieczne, skalowalne aplikacje — od infrastruktury chmurowej po doświadczenie użytkownika.
+          </p>
+          <div className={styles.heroActions}>
+            <a className={styles.primaryButton} href="#projekty">
+              Zobacz wybrane projekty <span aria-hidden="true">↓</span>
+            </a>
+            <a className={styles.textLink} href="/patryk/Profile.pdf" download>
+              Pobierz CV <span aria-hidden="true">↘</span>
+            </a>
+          </div>
+        </div>
+
+        <figure className={styles.monogram}>
+          <Image
+            src="/patryk/portrait.jpg"
+            alt="Patryk Skierkowski w Lindos"
+            fill
+            sizes="(max-width: 900px) 72vw, 28vw"
+            priority
+          />
+          <figcaption>PS / Kraków</figcaption>
+        </figure>
+
+        <div className={styles.heroStack} aria-label="Główne technologie">
+          <span>.NET</span>
+          <span>Azure</span>
+          <span>React</span>
+          <span>MySQL</span>
+        </div>
+      </section>
+
+      <section className={styles.profile} id="profil" aria-labelledby="profile-title">
+        <div className={styles.sectionLabel}>01 / Profil</div>
+        <div className={styles.profileIntro}>
+          <h2 id="profile-title">Technologia ma działać. I mieć sens.</h2>
+          <p>
+            Jestem Software Engineerem specjalizującym się w aplikacjach .NET oraz rozwiązaniach cloud i infrastructure. Łączę zaplecze techniczne z myśleniem o produkcie, wydajności i użytkowniku końcowym.
+          </p>
+        </div>
+        <div className={styles.profileNote}>
+          <p>
+            Doświadczenie w środowiskach finansowych nauczyło mnie odpowiedzialności za bezpieczeństwo, skalowalność i jakość kodu. W pracy stawiam na komunikację, współpracę i rozwiązywanie rzeczywistych problemów.
+          </p>
+          <span>Cloud × Backend × Frontend</span>
+        </div>
+      </section>
+
+      <section className={styles.projectsSection} id="projekty" aria-labelledby="projects-title">
+        <div className={styles.projectsHeading}>
+          <div className={styles.sectionLabel}>02 / Wybrane projekty</div>
+          <div>
+            <p className={styles.projectsKicker}>Kod, produkt i odpowiedzialność za całość.</p>
+            <h2 id="projects-title">Systemy, które wyszły poza etap prototypu.</h2>
+          </div>
+        </div>
+
+        <article className={styles.featuredProject}>
+          <div className={styles.projectNarrative}>
+            <div className={styles.projectIndex}>Case study / 01</div>
+            <h3>BlackList Racing</h3>
+            <p className={styles.projectLead}>
+              Autorski serwer wyścigowy FiveM inspirowany pojedynkami Chase/Run — rozwijany jako kompletny produkt z własnym interfejsem, progresją i zapleczem operacyjnym.
+            </p>
+
+            <dl className={styles.projectFacts}>
+              <div>
+                <dt>System</dt>
+                <dd>FiveM / NUI / MySQL</dd>
+              </div>
+              <div>
+                <dt>Logika</dt>
+                <dd>Lua / JavaScript / SQL</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Repozytorium prywatne</dd>
+              </div>
+            </dl>
+
+            <ul className={styles.projectFeatures}>
+              <li>Matchmaking, pojedynki rankingowe i system MMR</li>
+              <li>Poziomy od Bronze do elitarnej BlackList</li>
+              <li>Season Pass, garaż, tuning i kreator tras</li>
+              <li>Panel administracyjny, moderacja i narzędzia audytowe</li>
+            </ul>
+          </div>
+
+          <figure className={styles.projectMedia}>
+            <div className={styles.videoFrame}>
+              <ProjectVideo className={styles.projectVideo} />
+              <span className={styles.videoBadge}>Season 01 / launch film</span>
+            </div>
+            <figcaption>
+              Oryginalny materiał premierowy pokazujący menu, wybór trybu oraz rozgrywkę.
+            </figcaption>
+          </figure>
+        </article>
+
+        <article className={styles.secondaryProject}>
+          <div className={styles.secondaryNumber}>02</div>
+          <div className={styles.secondaryCopy}>
+            <span>Streaming utility</span>
+            <h3>SpinDeck</h3>
+            <p>
+              Publiczna aplikacja dla streamerów Kick: konfigurowalne koło i counter do OBS, logowanie OAuth, komunikacja przez WebSockety oraz trwały stan w SQLite.
+            </p>
+          </div>
+          <a
+            className={styles.secondaryMedia}
+            href="https://wheeloffortune-3rz7.onrender.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Otwórz publiczną stronę SpinDeck"
+          >
+            <Image
+              src="/patryk/projects/spindeck-landing.png"
+              alt="Landing page SpinDeck z podglądem koła i countera do OBS"
+              fill
+              sizes="(max-width: 600px) 92vw, (max-width: 900px) 80vw, 48vw"
+            />
+            <span>Publiczny produkt / live ↗</span>
+          </a>
+          <ul className={styles.secondaryStack} aria-label="Technologie projektu Wheel of Fortune">
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>WebSocket</li>
+            <li>SQLite</li>
+            <li>Vitest</li>
+          </ul>
+          <a
+            className={styles.projectLink}
+            href="https://github.com/skierovski/WheelOfFortune"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Zobacz kod na GitHubie <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </section>
+
+      <section className={styles.experienceSection} id="doswiadczenie" aria-labelledby="experience-title">
+        <div className={styles.sectionHeading}>
+          <div className={styles.sectionLabel}>03 / Doświadczenie</div>
+          <h2 id="experience-title">Ścieżka zawodowa</h2>
+        </div>
+        <div className={styles.timeline}>
+          {experience.map((item, index) => (
+            <article className={styles.timelineItem} key={`${item.company}-${item.role}`}>
+              <span className={styles.itemNumber}>0{index + 1}</span>
+              <time>{item.period}</time>
+              <div className={styles.position}>
+                <h3>{item.role}</h3>
+                <p>{item.company}</p>
+              </div>
+              <p className={styles.description}>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.capabilities} aria-labelledby="skills-title">
+        <div className={styles.sectionHeading}>
+          <div className={styles.sectionLabel}>04 / Kompetencje</div>
+          <h2 id="skills-title">Narzędzia są ważne. Rezultat ważniejszy.</h2>
+        </div>
+        <ul className={styles.skillList}>
+          {skills.map((skill, index) => (
+            <li key={skill}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {skill}
+            </li>
+          ))}
+        </ul>
+        <div className={styles.education}>
+          <div>
+            <span>Edukacja</span>
+            <strong>Codecool</strong>
+            <p>Fullstack Developer · 2022–2023</p>
+          </div>
+          <div>
+            <span>Certyfikaty</span>
+            <strong>Azure App Service</strong>
+            <p>ELX Foundational Assessment</p>
+          </div>
+          <div>
+            <span>Certyfikaty</span>
+            <strong>ASP.NET Core</strong>
+            <p>Web app consuming an API</p>
+          </div>
+        </div>
+      </section>
+
+      <footer className={styles.footer} id="kontakt">
+        <div className={styles.footerTop}>
+          <p>Masz projekt, wyzwanie albo po prostu chcesz porozmawiać?</p>
+          <a href="mailto:skierkowski.patryk1@gmail.com">Porozmawiajmy<span>.</span></a>
+        </div>
+        <div className={styles.footerBottom}>
+          <span>Patryk Skierkowski © 2026</span>
+          <div>
+            <a href="https://www.linkedin.com/in/patryk-skierkowski-8b92a722b/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/skierovski" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.instagram.com/skierkowski__/" target="_blank" rel="noreferrer">Instagram ↗</a>
+            <a href="mailto:skierkowski.patryk1@gmail.com">E-mail ↗</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
