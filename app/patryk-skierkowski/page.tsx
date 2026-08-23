@@ -44,9 +44,39 @@ const skills = [
   "Visual Studio",
 ];
 
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: "https://patrykskierkowski.pl/",
+  mainEntity: {
+    "@type": "Person",
+    "@id": "https://patrykskierkowski.pl/#patryk-skierkowski",
+    name: "Patryk Skierkowski",
+    url: "https://patrykskierkowski.pl/",
+    image: "https://patrykskierkowski.pl/patryk/portrait.jpg",
+    jobTitle: "Software Engineer",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kraków",
+      addressCountry: "PL",
+    },
+    sameAs: [
+      "https://www.linkedin.com/in/patryk-skierkowski-8b92a722b/",
+      "https://github.com/skierovski",
+      "https://www.instagram.com/skierkowski__/",
+    ],
+  },
+};
+
 export default function PatrykSkierkowskiPage() {
   return (
     <main className={styles.page} id="start">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className={styles.header}>
         <a className={styles.wordmark} href="#start" aria-label="Patryk Skierkowski — początek strony">
           PS<span>.</span>
