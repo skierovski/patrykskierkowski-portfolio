@@ -15,7 +15,7 @@ const experience = [
     company: "Allvue Systems",
     role: "Software Engineer II",
     description:
-      "Prowadzenie modernizacji aplikacji finansowej end-to-end: aktualizacja Kendo po około dwóch latach zmian, usunięcie regresji i dostosowanie pipeline’ów. Rozwój systemu importu danych z rozbudowaną logiką biznesową, tworzenie mikroserwisów integrujących z zewnętrznymi dostawcami oraz usprawnianie kodu, CI/CD i procesów instalacyjnych we współpracy z architektami.",
+      "Prowadzenie modernizacji aplikacji finansowej end-to-end: aktualizacja Kendo po około dwóch latach zmian, usunięcie regresji i dostosowanie pipeline’ów. Rozwój systemu importu danych z rozbudowaną logiką biznesową, tworzenie mikroserwisów integrujących z zewnętrznymi dostawcami oraz praca z AWS i DynamoDB. Usprawnianie kodu, CI/CD i procesów instalacyjnych we współpracy z architektami.",
   },
   {
     period: "06.2023 — 08.2024",
@@ -29,6 +29,7 @@ const experience = [
 const skills = [
   ".NET / ASP.NET Core",
   "Azure Cloud",
+  "AWS / DynamoDB",
   "MySQL / SQL",
   "React",
   "jQuery",

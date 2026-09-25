@@ -16,7 +16,7 @@
 
 # 3. Summary
 
-Software Engineer rozwijający i modernizujący aplikacje finansowe w .NET oraz rozwiązania chmurowe Azure. Prowadzi zadania end-to-end: od planowania epików z architektami, przez implementację i integracje, po stabilizację, CI/CD i wdrożenie. Doświadczenie obejmuje Kendo, jQuery, MySQL, mikroserwisy, Azure DevOps i systemy importu danych z rozbudowaną logiką biznesową.
+Software Engineer rozwijający i modernizujący aplikacje finansowe w .NET oraz rozwiązania chmurowe Azure i AWS. Prowadzi zadania end-to-end: od planowania epików z architektami, przez implementację i integracje, po stabilizację, CI/CD i wdrożenie. Doświadczenie obejmuje Kendo, jQuery, MySQL, DynamoDB, mikroserwisy, Azure DevOps i systemy importu danych z rozbudowaną logiką biznesową.
 
 # 4. Experience snapshot
 
@@ -34,6 +34,7 @@ Software Engineer rozwijający i modernizujący aplikacje finansowe w .NET oraz 
 - Samodzielne poprowadzenie epiku aktualizacji Kendo po około dwóch latach zmian: planowanie, implementacja, naprawa powstałych regresji i dostosowanie pipeline'ów.
 - Rozwój i usprawnianie systemu importu danych zawierającego rozbudowaną logikę biznesową.
 - Tworzenie mikroserwisów integrujących aplikację z zewnętrznymi dostawcami.
+- Praca z usługami Amazon Web Services oraz bazą danych DynamoDB.
 - Projektowanie epików i rozwiązań technicznych we współpracy z architektami.
 - Praca w wielu obszarach aplikacji: rozwój funkcjonalności, refaktoryzacja, usprawnianie CI/CD oraz procesów instalacji i odinstalowywania aplikacji.
 - Wykorzystywanie narzędzi AI do przyspieszania analizy i implementacji przy zachowaniu odpowiedzialności za jakość, testy i końcowy kształt zmian.
@@ -60,8 +61,8 @@ Software Engineer rozwijający i modernizujący aplikacje finansowe w .NET oraz 
 
 - Backend: .NET, ASP.NET Core
 - Frontend: React, jQuery, Kendo
-- Data: MySQL, SQL, relational databases
-- Cloud and delivery: Azure, Azure DevOps, CI/CD
+- Data: MySQL, SQL, relational databases, DynamoDB
+- Cloud and delivery: Azure, Azure DevOps, AWS, CI/CD
 - Engineering: microservices, external integrations, refactoring, data import systems
 - Tools: Visual Studio
 
@@ -107,6 +108,7 @@ Software Engineer rozwijający i modernizujący aplikacje finansowe w .NET oraz 
 - Owned a multi-stage Kendo modernization from planning through stabilization and pipeline updates.
 - Improved a data import system carrying significant business logic.
 - Built microservices integrating a financial application with external providers.
+- Worked with AWS and DynamoDB in the Allvue financial-application environment.
 - Contributed across application code, refactoring, CI/CD and installation lifecycle improvements.
 - Worked directly with Microsoft engineers and Azure customers on cloud-system deployment and improvement.
 
