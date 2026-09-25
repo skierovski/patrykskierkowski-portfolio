@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Patryk Skierkowski — Software Engineer",
   description:
-    "Software Engineer z Krakowa. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
+    "Software Engineer z Gdańska. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
 };
 
 const experience = [
@@ -50,7 +50,7 @@ const profileJsonLd = {
     jobTitle: "Software Engineer",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Kraków",
+      addressLocality: "Gdańsk",
       addressCountry: "PL",
     },
     sameAs: [
@@ -100,7 +100,7 @@ export default function PatrykSkierkowskiPage() {
 
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroMeta}>
-          <span>Kraków, Polska</span>
+          <span>Gdańsk, Polska</span>
           <span>Software Engineer</span>
         </div>
 
@@ -131,7 +131,7 @@ export default function PatrykSkierkowskiPage() {
             sizes="(max-width: 900px) 72vw, 28vw"
             priority
           />
-          <figcaption>PS / Kraków</figcaption>
+          <figcaption>PS / Gdańsk</figcaption>
         </figure>
 
         <div className={styles.heroStack} aria-label="Główne technologie">

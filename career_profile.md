@@ -1,7 +1,7 @@
 # 1. Identity
 
 - Name: Patryk Skierkowski
-- Location: Kraków, Poland
+- Location: Gdańsk, Poland
 - Email: skierkowski.patryk1@gmail.com
 - Portfolio: https://patrykskierkowski.pl
 - LinkedIn: https://www.linkedin.com/in/patryk-skierkowski-8b92a722b/

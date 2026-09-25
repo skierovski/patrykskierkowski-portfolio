@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://patrykskierkowski.pl"),
   title: "Patryk Skierkowski — Software Engineer",
   description:
-    "Software Engineer z Krakowa. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
+    "Software Engineer z Gdańska. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: "/",
     title: "Patryk Skierkowski — Software Engineer",
     description:
-      "Software Engineer z Krakowa. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
+      "Software Engineer z Gdańska. .NET, aplikacje finansowe, Azure Cloud i rozwiązania full-stack.",
     siteName: "Patryk Skierkowski",
   },
 };
