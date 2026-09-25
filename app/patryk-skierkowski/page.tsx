@@ -15,21 +15,14 @@ const experience = [
     company: "Allvue Systems",
     role: "Software Engineer II",
     description:
-      "Rozwój i utrzymanie aplikacji finansowych w .NET, jQuery i MySQL. Projektowanie nowych funkcji, optymalizacja wydajności oraz dbanie o bezpieczeństwo i skalowalność rozwiązań.",
+      "Prowadzenie modernizacji aplikacji finansowej end-to-end: aktualizacja Kendo po około dwóch latach zmian, usunięcie regresji i dostosowanie pipeline’ów. Rozwój systemu importu danych z rozbudowaną logiką biznesową, tworzenie mikroserwisów integrujących z zewnętrznymi dostawcami oraz usprawnianie kodu, CI/CD i procesów instalacyjnych we współpracy z architektami.",
   },
   {
     period: "06.2023 — 08.2024",
-    company: "LTIMindtree",
+    company: "LTIMindtree · Microsoft",
     role: "Cloud & Infrastructure Engineer",
     description:
-      "Wsparcie klientów w rozwoju rozwiązań wykorzystujących .NET oraz Microsoft Azure.",
-  },
-  {
-    period: "06.2023 — 08.2024",
-    company: "Microsoft",
-    role: "Cloud & Infrastructure Engineer",
-    description:
-      "Praca nad rozwiązaniami klienckimi opartymi o .NET i usługi Azure Cloud.",
+      "Praca w projekcie dla Microsoft: codzienna współpraca z inżynierami Microsoftu oraz klientami korzystającymi z Azure. Wsparcie wdrażania i udoskonalania systemów chmurowych, analiza problemów i dostarczanie rozwiązań z wykorzystaniem .NET, Azure oraz Azure DevOps.",
   },
 ];
 
