@@ -250,6 +250,48 @@ export default function PatrykSkierkowskiPage() {
             Zobacz kod na GitHubie <ExternalLinkIcon />
           </a>
         </article>
+        <article className={styles.secondaryProject} aria-labelledby="bongs-title">
+          <div className={styles.secondaryNumber}>03</div>
+          <div className={styles.secondaryCopy}>
+            <span>Strona firmowa / produkcja na zamówienie</span>
+            <h3 id="bongs-title">BONGS Packaging</h3>
+            <p>
+              Nowa witryna producenta segregatorów, teczek i opakowań — od projektu
+              i opracowania materiałów po wdrożenie. Trzy wersje językowe
+              (PL, EN, SV), krótki formularz wyceny wysyłający zapytania e-mailem
+              oraz analityka uruchamiana za zgodą użytkownika.
+            </p>
+          </div>
+          <a
+            className={styles.secondaryMedia}
+            href="https://bongs-packaging.eu/pl/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Zobacz stronę BONGS Packaging — otwiera się w nowej karcie"
+          >
+            <Image
+              src="/patryk/projects/bongs-packaging.png"
+              alt="Strona BONGS Packaging z ofertą segregatorów, teczek i opakowań na zamówienie"
+              fill
+              sizes="(max-width: 600px) 92vw, (max-width: 900px) 80vw, 48vw"
+            />
+            <span>Wdrożona strona / live <ExternalLinkIcon /></span>
+          </a>
+          <ul className={styles.secondaryStack} aria-label="Zakres realizacji BONGS Packaging">
+            <li>JavaScript / PHP</li>
+            <li>PL / EN / SV</li>
+            <li>Techniczne SEO</li>
+            <li>GA4 / Clarity</li>
+          </ul>
+          <a
+            className={styles.projectLink}
+            href="https://bongs-packaging.eu/pl/"
+            target="_blank"
+            rel="noopener"
+          >
+            Zobacz stronę BONGS <ExternalLinkIcon />
+          </a>
+        </article>
       </section>
 
       <section className={styles.experienceSection} id="doswiadczenie" aria-labelledby="experience-title">
