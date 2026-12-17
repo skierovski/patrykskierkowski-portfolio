@@ -8,8 +8,8 @@
   hero.addEventListener('pointermove', event => {
     if (!motion.matches) return
     const box = face.getBoundingClientRect()
-    move(Math.min(78, Math.max(22, (event.clientX - box.left) * 100 / box.width)))
+    move(50 + 10 * Math.tanh((event.clientX - box.left - box.width / 2) / (box.width * .45)))
   })
-  hero.addEventListener('pointerleave', () => move(56))
-  motion.addEventListener('change', () => move(56))
+  hero.addEventListener('pointerleave', () => move(50))
+  motion.addEventListener('change', () => move(50))
 }

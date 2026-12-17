@@ -17,13 +17,30 @@ aside{border-top:1px solid var(--line);background:#090b0edb}
 .cv{background:var(--blue);border-color:transparent;color:#050b10;margin-left:auto;font-weight:bold}
 .cv:hover{background:white;color:#090b0e}
 .stage{flex:1}
-.face{--cut:56%;position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(98%,59vw);aspect-ratio:1120/1078;pointer-events:none}
+.face{--cut:50%;position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(98%,59vw);aspect-ratio:1120/1078;pointer-events:none}
 .face img,.face:before,.face:after{position:absolute;inset:0;width:100%;height:100%}
-.face img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-.face:before,.face:after{content:"";clip-path:inset(0 0 0 var(--cut));mask-image:radial-gradient(circle,#000 42%,transparent 52%);mask-size:5px 5px}
-.face:before{background:url(engineer.webp) center/100% no-repeat;filter:grayscale(1) brightness(1.75)}
-.face:after{background:linear-gradient(95deg,transparent 50%,#009fff 74%);mask-image:url(engineer.webp),radial-gradient(circle,#000 42%,transparent 52%);mask-size:100% 100%,5px 5px;mask-composite:intersect}
-.face i{position:absolute;left:var(--cut);height:100%;width:1px;background:var(--blue)}
+.face img {
+  mask-image:linear-gradient(to right,#000 var(--cut),#000d calc(var(--cut) + 7%),#0005 calc(var(--cut) + 16%),transparent calc(var(--cut) + 24%));
+}
+.face:before,.face:after {
+  content:"";
+  --fade:linear-gradient(to right,transparent var(--cut),#0006 calc(var(--cut) + 8%),#000 calc(var(--cut) + 20%));
+  --dots:radial-gradient(circle,#000 38%,transparent 53%);
+  --pitch:clamp(3px,.3vw,5px);
+  mask-composite:intersect;
+}
+.face:before {
+  background:url(engineer.webp) center/100% no-repeat;
+  filter:grayscale(1) brightness(1.65);
+  mask-image:var(--fade),var(--dots);
+  mask-size:100% 100%,var(--pitch) var(--pitch);
+}
+.face:after {
+  background:linear-gradient(110deg,#61dfff,#008dff);
+  mask-image:url(engineer.webp),var(--fade),var(--dots);
+  mask-size:100% 100%,100% 100%,var(--pitch) var(--pitch);
+  opacity:.75;
+}
 h1{position:absolute;top:41%;left:5%;right:5%;display:flex;justify-content:space-between;transform:translateY(-50%);font-size:7.55vw;letter-spacing:-.075em;line-height:1;margin:0;font-weight:900}
 h1 span:last-child{color:#13baff}
 h1:before,h1:after{content:"";position:absolute;width:2vw;height:2vw;border:solid var(--blue);border-width:3px 0 0 3px;top:-1vw;left:-1.4vw}
@@ -63,7 +80,7 @@ section{padding:55px 5vw}
 @media(min-width:901px) and (max-width:1150px){header,aside{height:62px;font-size:15px}}
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-a,svg,.face i{transition:color .2s,transform .25s,background-color .2s}
+a,svg{transition:color .2s,transform .25s,background-color .2s}
 a:hover svg{transform:scale(1.12)}
 code{animation:appear 1.2s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}

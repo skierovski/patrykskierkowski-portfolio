@@ -41,7 +41,7 @@ export function portfolio(pl: boolean) {
 <span><a href="/" lang="en" aria-current="${!pl}">EN</a> / <a href="/pl" lang="pl" aria-current="${pl}">PL</a></span>
 <a class="talk" href="#kontakt">${t("Let’s talk","Kontakt")} ${external}</a></nav></header>
 <div class="stage">
-<div class="face"><img src="/patryk/engineer.webp" alt="Patryk Skierkowski" fetchpriority="high"><i></i></div>
+<div class="face"><img src="/patryk/engineer.webp" alt="Patryk Skierkowski" fetchpriority="high"></div>
 <h1><span>Software</span> <span>Engineer</span></h1>
 <div class="tag">${t("Creative Engineer","Inżynier oprogramowania")}<small>.NET / JavaScript / Cloud</small></div>
 <code aria-hidden="true">using System;<br><b>var</b> app = WebApplication<br> &nbsp;.CreateBuilder(args).Build();</code>
