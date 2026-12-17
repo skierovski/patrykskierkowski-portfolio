@@ -17,30 +17,11 @@ aside{border-top:1px solid var(--line);background:#090b0edb}
 .cv{background:var(--blue);border-color:transparent;color:#050b10;margin-left:auto;font-weight:bold}
 .cv:hover{background:white;color:#090b0e}
 .stage{flex:1}
-.face{--cut:50%;position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(98%,59vw);aspect-ratio:1120/1078;pointer-events:none}
-.face img,.face:before,.face:after{position:absolute;inset:0;width:100%;height:100%}
-.face img {
-  mask-image:linear-gradient(to right,#000 var(--cut),#000d calc(var(--cut) + 7%),#0005 calc(var(--cut) + 16%),transparent calc(var(--cut) + 24%));
-}
-.face:before,.face:after {
-  content:"";
-  --fade:linear-gradient(to right,transparent var(--cut),#0006 calc(var(--cut) + 8%),#000 calc(var(--cut) + 20%));
-  --dots:radial-gradient(circle,#000 38%,transparent 53%);
-  --pitch:clamp(3px,.3vw,5px);
-  mask-composite:intersect;
-}
-.face:before {
-  background:url(engineer.webp) center/100% no-repeat;
-  filter:grayscale(1) brightness(1.65);
-  mask-image:var(--fade),var(--dots);
-  mask-size:100% 100%,var(--pitch) var(--pitch);
-}
-.face:after {
-  background:linear-gradient(110deg,#61dfff,#008dff);
-  mask-image:url(engineer.webp),var(--fade),var(--dots);
-  mask-size:100% 100%,100% 100%,var(--pitch) var(--pitch);
-  opacity:.75;
-}
+.face{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(98%,59vw);aspect-ratio:1120/1078;pointer-events:none}
+.face img,.face canvas{position:absolute;inset:0;width:100%;height:100%}
+.face canvas{pointer-events:none}
+.face.ready img{opacity:0}
+h1 span:last-child{text-shadow:0 0 12px #090b0e,0 0 5px #090b0e}
 h1{position:absolute;top:41%;left:5%;right:5%;display:flex;justify-content:space-between;transform:translateY(-50%);font-size:7.55vw;letter-spacing:-.075em;line-height:1;margin:0;font-weight:900}
 h1 span:last-child{color:#13baff}
 h1:before,h1:after{content:"";position:absolute;width:2vw;height:2vw;border:solid var(--blue);border-width:3px 0 0 3px;top:-1vw;left:-1.4vw}
@@ -48,7 +29,7 @@ h1:after{transform:rotate(180deg);inset:auto -1.4vw -1vw auto}
 .tag,code{position:absolute;left:6%;top:53%;font-size:1.7vw}
 small{display:block;font:normal 1rem/2 Consolas,monospace}
 .tag small{color:#ccc;font-size:1.2vw;margin-top:.7em}
-code{left:69%;top:18%;font:1vw/1.6 Consolas,monospace;color:#adb6c0}
+code{text-shadow:0 0 3px #090b0e,0 0 6px #090b0e;left:69%;top:18%;font:1vw/1.6 Consolas,monospace;color:#adb6c0}
 code:last-child{top:56%}
 section{max-width:1320px;padding:7vw var(--pad);margin:auto;border-top:1px solid var(--line)}
 h2{font-size:clamp(34px,5vw,85px);letter-spacing:-.06em;line-height:1;margin:0 0 .85em}
