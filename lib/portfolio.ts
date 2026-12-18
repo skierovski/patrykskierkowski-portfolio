@@ -40,6 +40,20 @@ export function portfolio(pl: boolean) {
   const lang = t("en","pl")
   const cv = '<a class="cv" download href="/patryk/Patryk-Skierkowski-'+lang+'.pdf">'+t("Download CV","Pobierz CV")+download+'</a>'
   const heading = (number:string, label:string) => `<h2><span>${number}</span>${label}</h2>`
+  const media = (id:string,title:string,file:string,film=false) => {
+    const src = "/patryk/projects/" + file
+    const action = film ? t("Play trailer","Odtwórz zwiastun") : t("Enlarge","Powiększ")
+    return `<div class="showcase">
+      <a class="preview ${film?'film':'screen'}" href="${film?'/patryk/projects/blacklist-season-one.mp4':src}" data-view="${id}" aria-label="${action} — ${title}" aria-haspopup="dialog">
+        <img loading="lazy" src="${src}" alt="">
+        <span class="view-label">${film?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg>'}${action}${film?' · 0:14':''}</span>
+      </a>
+      <dialog id="${id}" aria-label="${title}">
+        <div class="bar"><strong>${title}</strong><form method="dialog"><button autofocus aria-label="${t('Close','Zamknij')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form></div>
+        ${film?`<video controls playsinline preload="metadata" poster="/patryk/projects/blacklist-poster.jpg" aria-label="${t('BlackList Racing season one trailer','Zwiastun pierwszego sezonu BlackList Racing')}" src="/patryk/projects/blacklist-season-one.mp4"></video>`:`<img loading="lazy" src="${src}" alt="${title}">`}
+      </dialog>
+    </div>`
+  }
   const schema = { "@context":"https://schema.org", "@type":"ProfilePage", url,
     mainEntity:{"@type":"Person",name:"Patryk Skierkowski",jobTitle:"Software Engineer",sameAs:[github,linkedin],image:root+"/patryk/engineer.webp"} }
   return new Response(`<!doctype html>
@@ -76,16 +90,17 @@ export function portfolio(pl: boolean) {
 <a href="#kontakt">${t("Contact","Kontakt")}</a></nav>
 <section id="projekty">
 ${heading("01",t("Selected work","Wybrane projekty"))}
-<article class="feature">
+<article class="project feature">
+${media("blacklist","BlackList Racing","blacklist-poster.jpg",true)}
+<div>
 <div><small>FiveM / ${t("Season","Sezon")} 01</small><h3>BlackList Racing</h3></div>
 <p>${t("I built a multiplayer racing server where one driver escapes and another gives chase. Ranked duels use Elo, while casual races put up to four pursuers on one driver’s tail.","Stworzyłem serwer wyścigowy, na którym jeden kierowca ucieka, a drugi rusza w pościg. W pojedynkach 1 na 1 o pozycji decyduje ranking Elo. Poza rankingiem jednego gracza może ścigać nawet czterech kierowców.")}</p>
-<video controls playsinline preload="metadata" poster="/patryk/projects/blacklist-poster.jpg" aria-label="${t('BlackList Racing season one trailer','Zwiastun pierwszego sezonu BlackList Racing')}" src="/patryk/projects/blacklist-season-one.mp4"></video>
 <div class="tags"><span>Lua</span><span>JavaScript / NUI</span><span>MySQL</span><span>Discord</span></div>
 <details><summary>${t("Inside the server","Jak działa serwer")}${plus}</summary>
-<p>${t("Discord roles determine who can join. A custom menu lets drivers select a mode, tune their car and chat. The ranking runs from Bronze to BlackList, reserved for the top 20 drivers.","Serwer sprawdza rolę na Discordzie przed połączeniem. We własnym menu gracz wybiera tryb jazdy, modyfikuje samochód i rozmawia na czacie. Ranking obejmuje poziomy od Bronze do BlackList, zarezerwowanego dla 20 najlepszych kierowców.")}</p></details>
+<p>${t("Discord roles determine who can join. A custom menu lets drivers select a mode, tune their car and chat. The ranking runs from Bronze to BlackList, reserved for the top 20 drivers.","Serwer sprawdza rolę na Discordzie przed połączeniem. We własnym menu gracz wybiera tryb jazdy, modyfikuje samochód i rozmawia na czacie. Ranking obejmuje poziomy od Bronze do BlackList, zarezerwowanego dla 20 najlepszych kierowców.")}</p></details></div>
 </article>
 ${p.work.map(([name,href,image,desc],i)=>`<article class="project">
-<a class="shot" href="${href}" aria-label="${name}"><img loading="lazy" src="/patryk/projects/${image}" alt=""></a>
+${media(i?"spindeck":"bongs",name,image)}
 <div><small>${i?t("Streaming tools","Narzędzia dla streamerów"):t("B2B website","Strona B2B")}</small>
 <h3>${name}</h3><p>${desc}</p>
 <div class="tags">${(i?["OAuth","WebSocket","SQLite","OBS"]:["PL / EN / SV","SEO",t("Quote requests","Wyceny")]).map(x=>'<span>'+x+'</span>').join('')}</div>

@@ -30,3 +30,18 @@
     })
   }
 }
+document.querySelectorAll('[data-view]').forEach(link => {
+  const panel = document.getElementById(link.dataset.view)
+  if (!panel?.showModal) return
+  const video = panel.querySelector('video')
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    panel.showModal()
+    if (video) video.play().catch(() => { /* Keep native controls available. */ })
+  })
+  panel.addEventListener('close', () => video?.pause())
+  panel.addEventListener('click', event => {
+    if (event.target === panel) panel.close()
+  })
+})
