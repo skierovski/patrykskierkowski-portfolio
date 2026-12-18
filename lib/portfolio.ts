@@ -8,6 +8,24 @@ const [download, external, mail, code, flow, web, db] = [
   "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/></svg>",
   "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/></svg>"
 ]
+const [plus,up,pin,chevron,copy,check] = [
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>",
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg>",
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>",
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg>",
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>",
+  "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>"
+]
+const tools = {
+  "csharp": "C#",
+  "dotnetcore": ".NET",
+  "javascript": "JavaScript",
+  "react": "React",
+  "jquery": "jQuery",
+  "mysql": "MySQL",
+  "azure": "Azure",
+  "git": "Git"
+}
 const linkedin = "https://www.linkedin.com/in/patryk-skierkowski-8b92a722b/"
 const github = "https://github.com/skierovski"
 const email = "skierkowski.patryk1@gmail.com"
@@ -21,6 +39,7 @@ export function portfolio(pl: boolean) {
   const url = root + t("/", "/pl")
   const lang = t("en","pl")
   const cv = '<a class="cv" download href="/patryk/Patryk-Skierkowski-'+lang+'.pdf">'+t("Download CV","Pobierz CV")+download+'</a>'
+  const heading = (number:string, label:string) => `<h2><span>${number}</span>${label}</h2>`
   const schema = { "@context":"https://schema.org", "@type":"ProfilePage", url,
     mainEntity:{"@type":"Person",name:"Patryk Skierkowski",jobTitle:"Software Engineer",sameAs:[github,linkedin],image:root+"/patryk/engineer.webp"} }
   return new Response(`<!doctype html>
@@ -34,7 +53,7 @@ export function portfolio(pl: boolean) {
 <meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.summary}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${root}/patryk/engineer.webp">
 <link rel="stylesheet" href="/patryk/engineer.css"><script defer src="/patryk/scan.js"></script>
-<script type="application/ld+json">${JSON.stringify(schema)}</script></head>
+<script type="application/ld+json">${JSON.stringify(schema)}</script><script defer src="/patryk/interactions.js"></script></head>
 <body><main><div class="hero" id="start">
 <header><strong>Patryk Skierkowski</strong><nav>
 <a href="#projekty">${t("Work","Projekty")}</a><a href="#profil">${t("About","O mnie")}</a>
@@ -48,14 +67,63 @@ export function portfolio(pl: boolean) {
 <code aria-hidden="true">app.MapGet("/", () =&gt;<br> &nbsp;Results.Ok());<br><br><b>await</b> app.RunAsync();</code>
 </div>
 <aside><a href="${github}">${gitMark}GitHub</a><a href="${linkedin}">${linkedMark}LinkedIn</a>${cv}</aside></div>
-<section id="projekty"><h2>${t("Selected work","Wybrane projekty")}</h2><div class="cols">
-${p.work.map(([name,href,image,desc],i)=>`<article><a href="${href}"><img loading="lazy" src="/patryk/projects/${image}" alt=""><h3>${name} ${external}</h3></a><p>${desc}</p>${i?'<a href="'+github+'/WheelOfFortune">'+gitMark+' GitHub</a>':''}</article>`).join("")}</div></section>
-<section id="profil"><h2>${t("About me","O mnie")}</h2><p class="lead">${p.summary}</p>
-<div class="cols">${p.services.map(([name,desc],i)=>`<article><h3>${[web,code,flow,db][i]}${name}</h3><p>${desc}</p></article>`).join("")}</div></section>
-<section id="doswiadczenie"><h2>${t("Experience","Doświadczenie")}</h2>
-${p.jobs.map(([company,role,period,items])=>`<article class="job"><div><small>${period}</small><h3>${company}</h3>${role}</div><ul>${items.map(line=>'<li>'+line+'</li>').join("")}</ul></article>`).join("")}
-<h3>${flow} ${t("How I use AI","Jak pracuję z AI")}</h3>
-<p>${t("I start with the business rules and ask AI to find edge cases. I compare implementation options, review each change and check the result with tests before delivery.","Zaczynam od reguł biznesowych i z pomocą AI szukam przypadków brzegowych. Porównuję warianty implementacji, przeglądam każdą zmianę i sprawdzam rezultat testami przed wdrożeniem.")}</p>${cv}</section>
-<section id="kontakt"><h2>${t("Let’s talk","Porozmawiajmy")}</h2><p>${t("What would you like to build or improve?","Co chcesz stworzyć lub usprawnić?")}</p>
-<a href="mailto:${email}">${mail} ${email}</a></section></main></body></html>`, {headers:{"Content-Type":"text/html; charset=utf-8"}})
+<nav class="index" aria-label="${t('Sections','Sekcje')}">
+<a href="#projekty">${t("Projects","Projekty")}</a>
+<a href="#doswiadczenie">${t("Experience","Doświadczenie")}</a>
+<a href="#technologie">${t("Expertise","Technologie")}</a>
+<a href="#ai">AI</a>
+<a href="#uslugi">${t("Services","Usługi")}</a>
+<a href="#kontakt">${t("Contact","Kontakt")}</a></nav>
+<section id="projekty">
+${heading("01",t("Selected work","Wybrane projekty"))}
+<article class="feature">
+<div><small>FiveM / ${t("Season","Sezon")} 01</small><h3>BlackList Racing</h3></div>
+<p>${t("I built a multiplayer racing server where one driver escapes and another gives chase. Ranked duels use Elo, while casual races put up to four pursuers on one driver’s tail.","Stworzyłem serwer wyścigowy, na którym jeden kierowca ucieka, a drugi rusza w pościg. W pojedynkach 1 na 1 o pozycji decyduje ranking Elo. Poza rankingiem jednego gracza może ścigać nawet czterech kierowców.")}</p>
+<video controls playsinline preload="metadata" poster="/patryk/projects/blacklist-poster.jpg" aria-label="${t('BlackList Racing season one trailer','Zwiastun pierwszego sezonu BlackList Racing')}" src="/patryk/projects/blacklist-season-one.mp4"></video>
+<div class="tags"><span>Lua</span><span>JavaScript / NUI</span><span>MySQL</span><span>Discord</span></div>
+<details><summary>${t("Inside the server","Jak działa serwer")}${plus}</summary>
+<p>${t("Discord roles determine who can join. A custom menu lets drivers select a mode, tune their car and chat. The ranking runs from Bronze to BlackList, reserved for the top 20 drivers.","Serwer sprawdza rolę na Discordzie przed połączeniem. We własnym menu gracz wybiera tryb jazdy, modyfikuje samochód i rozmawia na czacie. Ranking obejmuje poziomy od Bronze do BlackList, zarezerwowanego dla 20 najlepszych kierowców.")}</p></details>
+</article>
+${p.work.map(([name,href,image,desc],i)=>`<article class="project">
+<a class="shot" href="${href}" aria-label="${name}"><img loading="lazy" src="/patryk/projects/${image}" alt=""></a>
+<div><small>${i?t("Streaming tools","Narzędzia dla streamerów"):t("B2B website","Strona B2B")}</small>
+<h3>${name}</h3><p>${desc}</p>
+<div class="tags">${(i?["OAuth","WebSocket","SQLite","OBS"]:["PL / EN / SV","SEO",t("Quote requests","Wyceny")]).map(x=>'<span>'+x+'</span>').join('')}</div>
+<div class="actions"><a href="${href}">${t("Visit site","Zobacz stronę")}${external}</a>
+${i?'<a href="'+github+'/WheelOfFortune">'+gitMark+' GitHub</a>':''}</div></div></article>`).join("")}
+</section>
+<section id="doswiadczenie">
+${heading("02",t("Experience","Doświadczenie"))}
+<div id="profil"><p class="lead">${p.summary}</p>${cv}</div>
+${p.jobs.map(([company,role,period,items],i)=>`<details class="position" ${i?'':'open'}>
+<summary><small>${period}</small><span><strong>${company}</strong>${role}</span>${plus}</summary>
+<ul>${items.map(line=>'<li>'+line+'</li>').join("")}</ul></details>`).join("")}
+</section>
+<section id="technologie">
+${heading("03",t("Expertise","Technologie"))}
+<div class="stack">${Object.entries(tools).map(([key,name])=>`<div><img loading="lazy" width="40" height="40" src="/patryk/icons/${key}.svg" alt="">${name}</div>`).join('')}</div>
+<div class="skills"><p><b>Backend</b>C# / .NET Framework 4.7.2 / .NET 10 / ASP.NET Core</p><p><b>Frontend</b>JavaScript / Kendo UI / React / jQuery</p><p><b>${t('Cloud & data','Chmura i dane')}</b>Azure / AWS / DynamoDB / SQL</p><p><b>${t("Delivery & testing","Wdrożenia i testy")}</b>Git / Azure DevOps / CI/CD / Jest</p></div>
+</section>
+<section id="ai">
+${heading("04",t("How I use AI","Jak pracuję z AI"))}
+<div class="process"><div><small>${t("Example workflow","Przykładowy proces")}</small>
+<h3>${t("Building a data importer","Budowa importera danych")}</h3>
+<p>${t("I use AI to challenge assumptions and spot edge cases. I make the decisions and verify the results.","Z pomocą AI sprawdzam założenia i szukam przypadków brzegowych. Sam podejmuję decyzje i weryfikuję rezultaty.")}</p>
+<progress max="11" value="1" aria-label="${t("Current step","Bieżący etap")}"></progress></div>
+<div class="steps">${p.workflow.map(([title,desc],i)=>`<details name="workflow" ${i?'':'open'}>
+<summary><small>${String(i+1).padStart(2,'0')}</small>${title}${chevron}</summary><p>${desc}</p></details>`).join("")}</div></div>
+</section>
+<section id="uslugi">
+${heading("05",t("Services","Usługi"))}
+<div class="services">${p.services.map(([name,desc],i)=>`<a href="mailto:${email}?subject=${encodeURIComponent(name)}">
+${[web,code,flow,db][i]}<div><h3>${name}</h3><p>${desc}</p></div>${external}</a>`).join("")}</div>
+</section>
+<section id="kontakt">
+${heading("06",t("Let’s talk","Porozmawiajmy"))}
+<p class="lead">${t("What would you like to build or improve?","Co chcesz stworzyć lub usprawnić?")}</p>
+<div class="actions"><a class="address" href="mailto:${email}">${mail}${email}</a>
+<button hidden id="copy" aria-label="${t("Copy email address","Kopiuj adres e-mail")}">${copy}${check}</button>
+<span role="status"></span></div>
+<footer><span>${pin} Gdańsk, ${t("Poland","Polska")}</span><a href="${github}">${gitMark}GitHub</a><a href="${linkedin}">${linkedMark}LinkedIn</a><a href="#start">${t("Back to top","Na górę")}${up}</a></footer>
+</section></main></body></html>`, {headers:{"Content-Type":"text/html; charset=utf-8"}})
 }
