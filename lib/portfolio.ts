@@ -50,12 +50,12 @@ export function portfolio(pl: boolean) {
       </a>
       <dialog id="${id}" aria-label="${title}">
         <div class="bar"><strong>${title}</strong><form method="dialog"><button autofocus aria-label="${t('Close','Zamknij')}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form></div>
-        ${film?`<video controls playsinline preload="metadata" poster="/patryk/projects/blacklist-poster.jpg" aria-label="${t('BlackList Racing season one trailer','Zwiastun pierwszego sezonu BlackList Racing')}" src="/patryk/projects/blacklist-season-one.mp4"></video>`:`<img loading="lazy" src="${src}" alt="${title}">`}
+        ${film?`<video controls playsinline preload="none" aria-label="${t('BlackList Racing season one trailer','Zwiastun pierwszego sezonu BlackList Racing')}" src="/patryk/projects/blacklist-season-one.mp4"></video>`:`<img loading="lazy" src="${src}" alt="${title}">`}
       </dialog>
     </div>`
   }
   const schema = { "@context":"https://schema.org", "@type":"ProfilePage", url,
-    mainEntity:{"@type":"Person",name:"Patryk Skierkowski",jobTitle:"Software Engineer",sameAs:[github,linkedin],image:root+"/patryk/engineer.webp"} }
+    inLanguage:lang, mainEntity:{"@type":"Person","@id":root+"/#patryk-skierkowski",url:root+"/",name:"Patryk Skierkowski",jobTitle:"Software Engineer",sameAs:[github,linkedin],image:root+"/patryk/engineer.webp"} }
   return new Response(`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,7 +65,13 @@ export function portfolio(pl: boolean) {
 <link rel="alternate" hreflang="pl" href="${root}/pl">
 <link rel="alternate" hreflang="x-default" href="${root}/">
 <meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.summary}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${root}/patryk/engineer.webp">
+<meta property="og:url" content="${url}"><link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any"><link rel="apple-touch-icon" href="/patryk/ps-180.png">
+<meta property="og:type" content="profile"><meta property="og:site_name" content="Patryk Skierkowski">
+<meta property="og:locale" content="${t("en_US","pl_PL")}"><meta property="og:locale:alternate" content="${t("pl_PL","en_US")}">
+<meta property="og:image" content="${root}/patryk/share-${lang}.jpg"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${p.title}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${p.title}">
+<meta name="twitter:description" content="${p.summary}"><meta name="twitter:image" content="${root}/patryk/share-${lang}.jpg"><meta name="twitter:image:alt" content="${p.title}">
 <link rel="stylesheet" href="/patryk/engineer.css"><script defer src="/patryk/scan.js"></script>
 <script type="application/ld+json">${JSON.stringify(schema)}</script><script defer src="/patryk/interactions.js"></script></head>
 <body><main><div class="hero" id="start">
@@ -74,7 +80,7 @@ export function portfolio(pl: boolean) {
 <span><a href="/" lang="en" aria-current="${!pl}">EN</a> / <a href="/pl" lang="pl" aria-current="${pl}">PL</a></span>
 <a class="talk" href="#kontakt">${t("Let’s talk","Kontakt")} ${external}</a></nav></header>
 <div class="stage">
-<div class="face"><img src="/patryk/engineer.webp" alt="Patryk Skierkowski" fetchpriority="high"></div>
+<div class="face"><img src="/patryk/engineer.webp" alt="Patryk Skierkowski" width="1120" height="1078" fetchpriority="high"></div>
 <h1><span>Software</span> <span>Engineer</span></h1>
 <div class="tag">${t("Creative Engineer","Inżynier oprogramowania")}<small>.NET / JavaScript / Cloud</small></div>
 <code aria-hidden="true">using System;<br><b>var</b> app = WebApplication<br> &nbsp;.CreateBuilder(args).Build();</code>
